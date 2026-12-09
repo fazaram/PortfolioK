@@ -467,6 +467,44 @@ textarea:focus-visible, [tabindex]:focus-visible {
 .profile-card.is-tilting .profile-card__glare {
   opacity: 1;
 }
+
+/* Shared 3D tilt + glass glare for cards */
+.tilt-3d {
+  perspective: 1000px;
+  height: 100%;
+}
+.tilt-3d__card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.2s;
+}
+.tilt-3d__card.is-tilting {
+  transition: transform 0.08s ease-out, box-shadow 0.2s ease, border-color 0.2s;
+  border-color: color-mix(in srgb, var(--accent) 32%, color-mix(in srgb, #ffffff 48%, var(--border)));
+  box-shadow:
+    0 24px 50px -16px color-mix(in srgb, var(--accent) 30%, rgba(15, 23, 42, 0.3)),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 65%, transparent);
+}
+.tilt-3d__glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.05) 35%,
+    transparent 65%
+  );
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.tilt-3d__card.is-tilting .tilt-3d__glare {
+  opacity: 1;
+}
 .about__bio > p + p { margin-top: 1rem; }
 .about__interests { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
 .about__facts { list-style: none; margin-top: 1.5rem; display: grid; gap: 0.6rem; }

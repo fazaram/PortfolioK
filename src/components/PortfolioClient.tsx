@@ -9,6 +9,7 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import { CommandPalette } from "./CommandPalette";
+import { Glass3DCard } from "./Glass3DCard";
 import { Icon } from "./Icons";
 import { ProfileCard3D } from "./ProfileCard3D";
 import {
@@ -603,7 +604,7 @@ export function PortfolioClient() {
             </div>
 
             <div className="hero__aside reveal">
-              <div className="glance">
+              <Glass3DCard className="glance" intensity={10}>
                 <p className="glance__title">{SITE.hero.glanceTitle}</p>
                 {SITE.hero.glance.map((g) => (
                   <a
@@ -624,7 +625,7 @@ export function PortfolioClient() {
                     </span>
                   </a>
                 ))}
-              </div>
+              </Glass3DCard>
             </div>
           </div>
 
@@ -719,12 +720,12 @@ export function PortfolioClient() {
 
             <div className="stats__grid reveal">
               {SITE.stats.items.map((it) => (
-                <div key={it.label} className="stat">
+                <Glass3DCard key={it.label} className="stat" intensity={14}>
                   <div className="stat__value" data-value={it.value}>
                     {it.value}
                   </div>
                   <div className="stat__label">{it.label}</div>
-                </div>
+                </Glass3DCard>
               ))}
             </div>
           </div>
@@ -923,7 +924,7 @@ export function PortfolioClient() {
 
             <div className="skills__grid reveal">
               {SITE.skills.groups.map((g) => (
-                <div key={g.name} className="skills__group">
+                <Glass3DCard key={g.name} className="skills__group" intensity={10}>
                   <h3>{g.name}</h3>
                   <div className="skills__tags">
                     {g.items.map((item) => (
@@ -932,7 +933,7 @@ export function PortfolioClient() {
                       </span>
                     ))}
                   </div>
-                </div>
+                </Glass3DCard>
               ))}
             </div>
           </div>
