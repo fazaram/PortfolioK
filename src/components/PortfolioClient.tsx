@@ -829,6 +829,7 @@ export function PortfolioClient() {
             <div className="projects__grid reveal">
               {SITE.projects.items.map((p) => {
                 const visibleLinks = p.links.filter((l) => Boolean(l.url));
+                const demoLink = visibleLinks.find((l) => l.type === "demo");
                 const show =
                   activeFilter === "*" ||
                   p.tags.some((t) => t.toLowerCase() === activeFilter);
@@ -841,11 +842,25 @@ export function PortfolioClient() {
                     hidden={!show}
                   >
                     <div className="project__media">
-                      <img
-                        src={p.image || "/assets/img/placeholder.svg"}
-                        alt={`${p.title} preview`}
-                        loading="lazy"
-                      />
+                      {demoLink ? (
+                        <a
+                          href={demoLink.url}
+                          aria-label={`Open ${p.title}`}
+                          {...extLinkProps(demoLink.url)}
+                        >
+                          <img
+                            src={p.image || "/assets/img/placeholder.svg"}
+                            alt={`${p.title} preview`}
+                            loading="lazy"
+                          />
+                        </a>
+                      ) : (
+                        <img
+                          src={p.image || "/assets/img/placeholder.svg"}
+                          alt={`${p.title} preview`}
+                          loading="lazy"
+                        />
+                      )}
                     </div>
                     <div className="project__body">
                       <h3 className="project__title">{p.title}</h3>
@@ -864,7 +879,11 @@ export function PortfolioClient() {
                           {visibleLinks.map((l) => (
                             <a
                               key={l.label}
-                              className="btn btn--ghost btn--small"
+                              className={`btn ${
+                                l.type === "demo"
+                                  ? "btn--primary"
+                                  : "btn--ghost"
+                              } btn--small`}
                               href={l.url}
                               {...extLinkProps(l.url)}
                             >

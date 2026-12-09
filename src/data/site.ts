@@ -338,7 +338,7 @@ export const SITE = {
         image: "/assets/img/proj-els.jpg",
         tags: ["Web", "PHP"],
         links: [
-          { type: "demo", label: "Demo", url: "https://elstore-inky.vercel.app/" },
+          { type: "demo", label: "Open Website", url: "https://elstore-inky.vercel.app/" },
           { type: "source", label: "Source code", url: "" },
         ],
       },
@@ -350,7 +350,7 @@ export const SITE = {
         image: "/assets/img/proj-finance.jpg",
         tags: ["Web", "PHP"],
         links: [
-          { type: "demo", label: "Demo", url: "https://projectkamel-main.vercel.app/" },
+          { type: "demo", label: "Open Website", url: "https://projectkamel-main.vercel.app/" },
           { type: "source", label: "Source code", url: "" },
         ],
       },
