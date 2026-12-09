@@ -142,7 +142,7 @@ export const SITE = {
 
   about: {
     intro: "Data, dashboards, and a bit of code",
-    photo: "/assets/img/portrait.svg",
+    photo: "/assets/img/portrait.jpg",
     photoAlt: "Portrait of Kamelia Putri Abdullah",
     paragraphs: [
       "I'm an undergraduate Information and Communication Technology student at Asia e University (GPA 3.56/4.00) and a graduate of the Professional IT Certification Program at CCIT, Faculty of Engineering, Universitas Indonesia.",
