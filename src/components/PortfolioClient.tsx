@@ -10,6 +10,7 @@ import React, {
 } from "react";
 import { CommandPalette } from "./CommandPalette";
 import { Icon } from "./Icons";
+import { ProfileCard3D } from "./ProfileCard3D";
 import {
   PALETTES,
   PaletteName,
@@ -649,13 +650,11 @@ export function PortfolioClient() {
             </header>
 
             <div className="about__grid reveal">
-              <img
-                className="about__photo"
+              <ProfileCard3D
                 src={SITE.about.photo}
                 alt={SITE.about.photoAlt}
-                loading="lazy"
-                width={600}
-                height={600}
+                name={SITE.hero.name}
+                subtitle="Data Analyst · B.ICT"
               />
               <div className="about__bio">
                 {SITE.about.paragraphs.map((p, i) => (

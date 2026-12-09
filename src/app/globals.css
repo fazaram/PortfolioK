@@ -403,9 +403,90 @@ textarea:focus-visible, [tabindex]:focus-visible {
    11. ABOUT
    ===================================================================== */
 .about__grid { display: grid; grid-template-columns: 280px 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.profile-card-3d {
+  perspective: 1000px;
+  width: 100%;
+}
+.profile-card {
+  position: relative;
+  border-radius: calc(var(--radius) + 4px);
+  padding: 0.6rem;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  background: color-mix(in srgb, var(--card) 58%, transparent);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid color-mix(in srgb, #ffffff 42%, var(--border));
+  box-shadow:
+    0 20px 45px -16px color-mix(in srgb, var(--accent) 28%, rgba(15, 23, 42, 0.28)),
+    0 8px 20px -10px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 55%, transparent);
+}
+.profile-card.is-tilting {
+  transition: transform 0.08s ease-out, box-shadow 0.2s ease;
+  box-shadow:
+    0 28px 60px -14px color-mix(in srgb, var(--accent) 36%, rgba(15, 23, 42, 0.38)),
+    0 12px 26px -10px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 70%, transparent);
+}
+.profile-card__frame {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
 .about__photo {
-  width: 100%; aspect-ratio: 1; object-fit: cover;
-  border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.profile-card__glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.06) 35%,
+    transparent 65%
+  );
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.profile-card.is-tilting .profile-card__glare {
+  opacity: 1;
+}
+.profile-card__glass-badge {
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: calc(var(--radius-sm) + 2px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  background: color-mix(in srgb, var(--card) 68%, transparent);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid color-mix(in srgb, #ffffff 38%, var(--border));
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+  transform: translateZ(26px);
+}
+.profile-card__name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+.profile-card__role {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 .about__bio > p + p { margin-top: 1rem; }
 .about__interests { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
@@ -874,7 +955,7 @@ textarea:focus-visible, [tabindex]:focus-visible {
   .hero__grid { grid-template-columns: 1fr; }
   .glance { max-width: 420px; }
   .about__grid { grid-template-columns: 1fr; }
-  .about__photo { max-width: 240px; }
+  .profile-card-3d { max-width: 280px; }
 }
 
 /* On phones the "⌘K" hint would crowd the navbar — show just the icon. */
