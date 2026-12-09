@@ -5,16 +5,9 @@ import React, { useCallback, useRef, useState } from "react";
 interface ProfileCard3DProps {
   src: string;
   alt: string;
-  name: string;
-  subtitle: string;
 }
 
-export function ProfileCard3D({
-  src,
-  alt,
-  name,
-  subtitle,
-}: ProfileCard3DProps) {
+export function ProfileCard3D({ src, alt }: ProfileCard3DProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, mx: 50, my: 50, active: false });
 
@@ -74,10 +67,6 @@ export function ProfileCard3D({
             height={600}
           />
           <div className="profile-card__glare" aria-hidden="true" />
-          <div className="profile-card__glass-badge">
-            <span className="profile-card__name">{name}</span>
-            <span className="profile-card__role">{subtitle}</span>
-          </div>
         </div>
       </div>
     </div>

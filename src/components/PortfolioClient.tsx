@@ -653,8 +653,6 @@ export function PortfolioClient() {
               <ProfileCard3D
                 src={SITE.about.photo}
                 alt={SITE.about.photoAlt}
-                name={SITE.hero.name}
-                subtitle="Data Analyst · B.ICT"
               />
               <div className="about__bio">
                 {SITE.about.paragraphs.map((p, i) => (
